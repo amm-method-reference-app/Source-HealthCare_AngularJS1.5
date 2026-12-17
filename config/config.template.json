@@ -1,0 +1,26 @@
+{
+  "host": "127.0.0.1",
+  "port": 8085,
+  "databaseFile": "data/careconnect-demo.sqlite",
+  "databaseMarker": "CareConnect DEMO DATABASE - synthetic data only",
+  "sessionMinutes": 20,
+  "maxFailedLogins": 5,
+  "lockoutMinutes": 15,
+  "pbkdf2Iterations": 10000,
+  "searchLimit": 50,
+  "refundApprovalThresholdCents": 50000,
+  "invoiceDueDays": 30,
+  "overdueGraceDays": 0,
+  "reminderHoursAhead": 48,
+  "reserveFlagPaymentCents": 100000,
+  "jobSchedules": {
+    "appointment-reminders": "daily 06:00",
+    "claim-adjudication": "daily 02:00",
+    "overdue-invoices": "daily 03:00",
+    "abnormal-lab-review": "hourly",
+    "session-cleanup": "hourly"
+  },
+  "logFile": "logs/careconnect.log",
+  "locale": "en-US",
+  "currency": "USD"
+}

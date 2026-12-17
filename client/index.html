@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="careApp">
+<head>
+  <meta charset="utf-8">
+  <title>CareConnect - Demo Clinic (synthetic data)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body ng-controller="ShellController as shell">
+  <header class="topbar" ng-if="shell.session.user">
+    <span class="brand">CareConnect <small>DEMO - synthetic data only</small></span>
+    <nav aria-label="Main">
+      <a ng-repeat="item in shell.menu()" ng-href="#{{item.path}}" ng-class="{active: shell.isActive(item.path)}">{{item.label}}</a>
+    </nav>
+    <span class="user">
+      <a href="#/notifications" title="Notifications">&#9993; {{shell.session.unread}}</a>
+      {{shell.session.user.fullName}} ({{shell.session.user.role}})
+      <span class="conn" ng-class="shell.online ? 'ok' : 'bad'">{{shell.online ? 'connected' : 'server unavailable'}}</span>
+      <button type="button" ng-click="shell.logout()">Sign out</button>
+    </span>
+  </header>
+  <div class="banner error" role="alert" ng-if="shell.flash.error">{{shell.flash.error}}</div>
+  <div class="banner info" role="status" ng-if="shell.flash.info">{{shell.flash.info}}</div>
+  <main ng-view></main>
+
+  <script src="vendor/angular/angular.js"></script>
+  <script src="vendor/angular-route/angular-route.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/session.js"></script>
+  <script src="js/services/format.js"></script>
+  <script src="js/services/flash.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/components/login.js"></script>
+  <script src="js/components/dashboard.js"></script>
+  <script src="js/components/patients.js"></script>
+  <script src="js/components/appointments.js"></script>
+  <script src="js/components/encounters.js"></script>
+  <script src="js/components/prescriptions.js"></script>
+  <script src="js/components/labs.js"></script>
+  <script src="js/components/billing.js"></script>
+  <script src="js/components/documents-tasks.js"></script>
+  <script src="js/components/reports.js"></script>
+  <script src="js/components/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+data/
+logs/
+backups/
+config/config.json
+*.tmp
